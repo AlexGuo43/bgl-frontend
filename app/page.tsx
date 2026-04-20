@@ -40,31 +40,39 @@ export default function Home() {
   const latest = data[data.length - 1]?.price;
   const prev = data[data.length - 2]?.price;
 
-  const change = prev ? ((latest - prev) / prev * 100).toFixed(2) : 0;
+  const change = prev ? ((latest - prev) / prev * 100) : 0;
 
   return (
-    <div style={{ padding: 40, fontFamily: "sans-serif" }}>
-      <h1>BGL Price Tracker</h1>
-
-      {data.length > 0 && (
-        <div>
-          <h2>{latest?.toFixed(2)} CAD</h2>
-          <p style={{ color: change >= 0 ? "green" : "red" }}>
-            {change}% (24h)
-          </p>
-        </div>
-      )}
-
-      <div style={{ width: "100%", height: 400 }}>
-        <ResponsiveContainer>
-          <LineChart data={data}>
-            <XAxis dataKey="date" />
-            <YAxis />
-            <Tooltip />
-            <Line type="monotone" dataKey="price" stroke="#22c55e" strokeWidth={2} dot={false} />
-          </LineChart>
-        </ResponsiveContainer>
+    <main className="flex min-h-screen flex-col items-center justify-center p-8">
+      <div className="w-full max-w-4xl">
+        <h1 className="text-4xl font-bold mb-4">BGL Price Tracker</h1>
+        {data.length > 0 && (
+          <div className="mb-4">
+            <h2 className="text-3xl font-bold">{latest?.toFixed(2)} CAD</h2>
+            <p className={`text-lg ${change >= 0 ? "text-green-500" : "text-red-500"}`}>
+              {change.toFixed(2)}% (24h)
+            </p>
+          </div>
+        )}
+        {data.length > 0 ? (
+          <div className="bg-white p-4 rounded-lg shadow-md">
+            <div style={{ width: "100%", height: 400 }}>
+              <ResponsiveContainer>
+                <LineChart data={data}>
+                  <XAxis dataKey="date" />
+                  <YAxis />
+                  <Tooltip />
+                  <Line type="monotone" dataKey="price" stroke="#8884d8" />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+        ) : (
+          <div className="bg-white p-4 rounded-lg shadow-md flex items-center justify-center" style={{ height: 440 }}>
+            <p>Loading chart...</p>
+          </div>
+        )}
       </div>
-    </div>
+    </main>
   );
 }
